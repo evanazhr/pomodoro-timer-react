@@ -25,7 +25,7 @@ function App() {
   const [ActiveSession, setActiveSession] = useState(pomodoroSession[0].session)
   
   const sessionStyle = (session : string) => {
-    return `${ActiveSession == session ? "bg-white/10" : ""} cursor-pointer rounded-md px-4 py-2 font-bold text-white/90 text-xl`
+    return `${ActiveSession == session ? "bg-white/10" : ""} cursor-pointer rounded-md px-4 py-2 text-white/70 sm:text-sm md:text-md`
   }
 
   const toggleTimer = () => {
@@ -109,9 +109,12 @@ function App() {
 
   return (
     <div className="min-h-dvh w-full bg-stone-900 flex items-center justify-center">
-    <div className="w-full max-w-2xl bg-white/10 rounded-md border-white/5 border-2 text-white p-4">
-    <h1 className="text-center font-bold text-3xl mb-6">Simple Pomodoro Timer</h1>
-      <div className="flex items-center justify-center gap-8">
+    <div className="w-full mx-4 md:mx-8 max-w-2xl bg-white/10 rounded-md border-white/5 border-2 text-white p-4">
+    <h1 className="text-center font-bold md:text-4xl sm:text-3xl mb-6 border-b-4 pb-4 border-b-white/5 ">Simple Pomodoro Timer</h1>
+   <p className="text-center font-bold mb-4">
+    reps : {pomodoroRepetion} 
+   </p>
+      <div className="flex items-center justify-center sm:gap-4 md:gap-8">
         {
           pomodoroSession.map((items, index) => {
             return (
